@@ -31,25 +31,3 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
-
-struct Flip_CoinView: View {
-    @State private var result: String = ""
-    
-    var body: some View {
-        VStack(spacing: 24) {
-            Text("Flip a Coin")
-                .font(.largeTitle).bold()
-            
-            Text(result.isEmpty ? "Tap the button to flip" : result)
-                .font(.title)
-                .foregroundStyle(.secondary)
-            
-            Button("Flip") {
-                result = Bool.random() ? "Heads" : "Tails"
-            }
-            .buttonStyle(.borderedProminent)
-        }
-        .padding()
-        .navigationTitle("Flip Coin")
-    }
-}

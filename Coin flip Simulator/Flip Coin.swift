@@ -6,16 +6,20 @@
 //
 
 import SwiftUI
-
-struct Flip_Coin: View {
-    @State private var coinValue = 0
-    @State private var rotation = 0.0
+struct Flip_CoinView: View {
+    @State private var result: String = ""
     var body: some View {
-        Text("Flip Coin")
-            .font(.largeTitle).bold()
+        VStack(spacing: 24) {
+            Text("Flip a Coin")
+                .font(.largeTitle).bold()
+        
+        }
+        .padding()
+        .navigationTitle("Flip Coin")
     }
 }
 
 #Preview {
-    Flip_Coin()
+    Flip_CoinView()
 }
+
