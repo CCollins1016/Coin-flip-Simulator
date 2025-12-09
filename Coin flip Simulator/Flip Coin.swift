@@ -24,8 +24,21 @@ struct Flip_CoinView: View {
                     withAnimation(.interpolatingSpring(stiffness: 10, damping: 2)) {
                         rotation += 360
                     }
+                    // Wait so the user sees the flip and then show the alert
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                        let newValue = Int.random(in: 0...1)
+                        let newText = newValue == 0 ? "Heads" : "Tails"
+                        coinValue = newValue
+                        resultText = newText
+                        showResultAlert = true
+                    }
                 }
-            }
+                .alert("Result", isPresented: $showResultAlert) {
+                    Button("OK", role: .cancel) { }
+                } message: {
+                    Text(resultText)
+                }
+        }
         .padding()
         .navigationTitle("Flip Coin")
     }
