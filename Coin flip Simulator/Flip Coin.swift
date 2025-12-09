@@ -9,6 +9,8 @@ import SwiftUI
 struct Flip_CoinView: View {
     @State private var coinValue = 0
     @State private var rotation = 0.0
+    @State private var showResultAlert = false
+    @State private var resultText = ""
     var body: some View {
         VStack(spacing: 24) {
             Text("Flip The Coin")
@@ -17,17 +19,17 @@ struct Flip_CoinView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 200, height: 200)
+                .rotation3DEffect(.degrees(rotation), axis: (x: 1, y: 1, z: 0))
                 .onTapGesture {
-                    coinValue = Int.random(in: 0...1)
+                    withAnimation(.interpolatingSpring(stiffness: 10, damping: 2)) {
+                        rotation += 360
+                    }
                 }
-            
-        }
+            }
         .padding()
         .navigationTitle("Flip Coin")
     }
 }
-
 #Preview {
     Flip_CoinView()
 }
-
